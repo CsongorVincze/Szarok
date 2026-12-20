@@ -1,0 +1,19 @@
+# Felvételenkénti Fourier-analízis
+
+Minden eredeti felvételhez egy almappa tartozik, az alábbi fájlokkal:
+
+- `01_fft.png`: egyoldalas, Hanning-ablakos, átlagolt FFT-teljesítményspektrum a teljes pozitív frekvenciatartományban.
+- `02_spektrogram.png`: kétdimenziós idő–frekvencia ábra, 0–10 kHz között; a szín a relatív teljesítménysűrűséget jelöli.
+- `03_fft_nagyitott.png`: a teljes spektrum legerősebb, nullától különböző frekvenciájú FFT-pontjának környezete. A fél szélesség legalább 100 Hz, illetve a csúcsfrekvencia 15%-a.
+- `fft_adatpontok.csv`: az FFT összes frekvenciapontja, teljesítménysűrűsége és relatív dB-értéke; pontosvesszővel tagolt, tizedespontos CSV.
+
+A beltéri felvételeket elejüktől végükig, időbeli vágás, beszédszűrés és hangerőkapuzás nélkül dolgozzuk fel. A rögzített szünetek, hangindítások és lecsengések is megmaradnak. Az FFT-átlagolás teljes, 16 384 mintás ablakokat használ 50% átfedéssel; a végén fennmaradó, teljes ablakot már nem kitöltő minták nem kapnak külön FFT-t. A spektrogram ugyanezt az elvet követi 2048 mintás ablakokkal és 512 mintás lépéssel.
+
+Kizárólag a `Kulteren` felvételnél választottunk ki kilenc síphangszakaszt a beszéd kizárására, a spektrogram vizuális ellenőrzésével. Ezek eredeti kezdő- és végidői a `feldolgozas.json` fájlban szerepelnek. Az FFT minden kiválasztott szakasz teljes ablakait együtt átlagolja; nincs vágási éleken átnyúló FFT-ablak. A spektrogram az eredeti időtengelyen mutatja a kiválasztott részeket, a kihagyott időszakaszok üresek. A kültéri ábra több különböző síphang összesített spektruma.
+
+A legerősebb csúcsot nem azonosítjuk automatikusan alaphangként. Erős fújáskor felharmonikus, kültéren alacsony frekvenciás szélzaj is dominálhat. Az eredeti síphosszhoz tartozó alaphang kb. 440 Hz, de a most kért nagyítás mindig a ténylegesen legerősebb spektrális csúcsot követi.
+
+Minden FFT-ablak átlagát levonjuk, majd `numpy.hanning` ablakkal súlyozzuk. A négyzetes FFT-amplitúdót a mintavételi frekvencia és az ablak négyzetösszege normálja, az egyoldalas belső pontokat kétszerezzük. A teljesítménysűrűségeket lineárisan átlagoljuk. A dB-skála 10·log10(P/Pmax); a nagyítás ugyanazt a referenciát használja, mint a teljes FFT. Nincs nullákkal feltöltés. A 48 kHz-es felvételek FFT-frekvencialépése 2,9296875 Hz, ami nem standard mérési bizonytalanság. Az amplitúdó nem kalibrált hangnyomás, a skála nem dB SPL; FS a digitális teljes kivezérlést jelöli.
+
+Újragenerálás a projekt gyökeréből: `python3 4_feladat/feldolgozas.py`.
+Bemenetek: `4_feladat/adatok/`. Korábbi eredmények és programok: `4_feladat/archiv/`.
