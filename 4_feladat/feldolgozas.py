@@ -43,7 +43,7 @@ for path in sorted((ROOT/'adatok').glob('*.m4a')):
   title='Síp – változó fújáserősség'+(' (2. felvétel)' if name=='Sip_eros2' else '')
  else:
   length=name.split('_')[1]
-  title=f'Síp – hossz: {length}'+(' – változó fújáserősség' if '_eros' in name else '')
+  title=f'Síp – hossz: {length} cm'+(' – változó fújáserősség' if '_eros' in name else '')
  for zoom,filename in [(False,'01_fft.png'),(True,'03_fft_nagyitott.png')]:
   fig,ax=plt.subplots(figsize=(11,5),layout='constrained')
   if zoom:
