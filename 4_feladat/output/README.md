@@ -4,7 +4,7 @@ Minden eredeti felvételhez egy almappa tartozik, az alábbi fájlokkal:
 
 - `01_fft.png`: egyoldalas, Hanning-ablakos, átlagolt FFT-teljesítményspektrum a teljes pozitív frekvenciatartományban.
 - `02_spektrogram.png`: kétdimenziós idő–frekvencia ábra, 0–10 kHz között; a szín a relatív teljesítménysűrűséget jelöli.
-- `03_fft_nagyitott.png`: a három legerősebb különálló spektrális csúcs környezete, három külön panelen. A fél szélesség legalább 100 Hz, illetve a csúcsfrekvencia 15%-a.
+- `03_fft_nagyitott.png`: a három legerősebb különálló spektrális csúcs környezete, három külön panelen, szükség esetén az alaphang további paneljével. A fél szélesség legalább 100 Hz, illetve a csúcsfrekvencia 15%-a.
 - `fft_adatpontok.csv`: az FFT összes frekvenciapontja, teljesítménysűrűsége és relatív dB-értéke; pontosvesszővel tagolt, tizedespontos CSV.
 
 A beltéri felvételeket elejüktől végükig, időbeli vágás, beszédszűrés és hangerőkapuzás nélkül dolgozzuk fel. A rögzített szünetek, hangindítások és lecsengések is megmaradnak. Az FFT-átlagolás teljes, 16 384 mintás ablakokat használ 50% átfedéssel; a végén fennmaradó, teljes ablakot már nem kitöltő minták nem kapnak külön FFT-t. A spektrogram ugyanezt az elvet követi 2048 mintás ablakokkal és 512 mintás lépéssel.
@@ -18,6 +18,16 @@ Minden FFT-ablak átlagát levonjuk, majd `numpy.hanning` ablakkal súlyozzuk. A
 Újragenerálás a projekt gyökeréből: `python3 4_feladat/feldolgozas.py`.
 Bemenetek: `4_feladat/adatok/`. Korábbi eredmények és programok: `4_feladat/archiv/`.
 
-Mindhárom ábrán feltüntetjük az átlagolt FFT három legerősebb különálló csúcsának frekvenciáját Hz-ben, erősségük szerinti sorrendben. A jelölések színe narancssárga, lila és zöld. A teljes spektrumon pontok, a spektrogramon szaggatott vízszintes vonalak mutatják őket; a nagyított ábra három panelje külön-külön mutatja a csúcsok környezetét. A spektrogram vonalai az átlagolt FFT csúcsait jelölik, nem időbeli frekvenciakövetést. A lokális maximumok kiválasztásakor legalább 40 Hz távolságot követelünk meg, hogy egy csúcs közeli FFT-pontjait ne számoljuk többször. Ez egyszerű csúcsválasztási szabály, nem automatikus felharmonikus-azonosítás. A három frekvencia az összefoglaló CSV-ben és a feldolgozási JSON-ban is szerepel.
+Mindhárom ábrán feltüntetjük az átlagolt FFT három legerősebb különálló csúcsának frekvenciáját Hz-ben, erősségük szerinti sorrendben. A jelölések színe narancssárga, lila és zöld. A teljes spektrumon pontok, a spektrogramon szaggatott vízszintes vonalak mutatják őket; a nagyított ábra külön panelekben mutatja a csúcsok környezetét, és szükség esetén további panelen az alaphangot. A spektrogram vonalai az átlagolt FFT csúcsait jelölik, nem időbeli frekvenciakövetést. A lokális maximumok kiválasztásakor legalább 40 Hz távolságot követelünk meg, hogy egy csúcs közeli FFT-pontjait ne számoljuk többször. Ez egyszerű csúcsválasztási szabály, nem automatikus felharmonikus-azonosítás. A három frekvencia az összefoglaló CSV-ben és a feldolgozási JSON-ban is szerepel.
 
 A sípfelvételek nevében szereplő számot a síp hosszának jelöléseként tüntetjük fel az ábrák címében (például „Síp – hossz: 12 cm”). A fájlnevekben szereplő hosszértékek centiméterben értendők. Az `eros` jelölés a fújás erősségének változtatásával készült felvételt jelöli, ezért a címben „változó fújáserősség” szerepel. A `Sip_eros2` végén a 2 a második felvételt jelöli; az eredeti fájl- és mappanevek megmaradtak.
+
+## Alaphang ellenőrzése
+
+Minden spektrogramot vizuálisan ellenőriztünk; a változó fújáserősségű és a kültéri hangok alsó frekvenciatartományát részletesebb spektrogramon is megvizsgáltuk. Az alaphangot az alsó tartós sáv és a magasabb felhangok elhelyezkedése alapján azonosítottuk, majd az ellenőrzött frekvenciasáv FFT-maximumát olvastuk le. Ez felvételenként egy jellemző érték, nem a teljes időbeli frekvenciaváltozás leírása. A program `FUNDAMENTAL_BANDS` táblázata a jelen felvételekhez ellenőrzött keresési tartományokat tartalmazza; új felvételeknél ezeket újra ellenőrizni kell.
+
+Ha az alaphang a három legerősebb csúcs között van, a megfelelő csúcs feliratában „alaphang” szerepel. Ha nincs köztük, a teljes FFT-n piros rombusz és külön felirat, a spektrogramon piros vonal, a nagyított ábrán pedig további panel jelöli. Ez különösen a `Sip_14_eros` (568,4 Hz) és a `Sip_eros2` (442,4 Hz) esetén szükséges.
+
+A kültéri felvétel több különböző síphangot tartalmaz: az első öt kiválasztott szakasz alaphangja kb. 437–439 Hz, az utolsóé kb. 1119 Hz. A közös FFT-ábrán az első csoport közösen átlagolt, 436,5 Hz-es értékét és az utolsó szakasz 1119,1 Hz-es értékét jelöljük. A 6–8. kiválasztott szakaszban az alsó alapmódus nem különül el megbízhatóan; a kb. 1298, 2191 és 3067 Hz-es magasabb módusokból kb. 433–438 Hz-es alapmódus becsülhető. Ezt a spektrogramon kizárólag az érintett időszakaszokon, pontozott piros vonallal és „Becsült alapmódus” felirattal jelöljük. Ez feltételezett 3., 5. és 7. módus alapján kapott becslés, nem közvetlenül mért alaphang, és nem azonos a megszólaló legerősebb hang frekvenciájával.
+
+Az `alaphangok.csv` a felvételenként, kültéren időszakaszonként azonosított értékeket és a becslések megkülönböztetését tartalmazza. A feldolgozási JSON-ban szerepel, hogy a megfigyelt alaphang a három legerősebb csúcs közé tartozik-e.

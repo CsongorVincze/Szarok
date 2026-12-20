@@ -7,7 +7,7 @@ A változtatható hosszúságú síp hangfelvételeinek Fourier-analízise, magy
 - `Leiras.png`: mérési feladatok.
 - `mrs/`: eredeti hangfelvételek.
 - `4_feladat/adatok/`: a feldolgozóprogram bemeneti felvételei.
-- `4_feladat/output/`: felvételenként egy mappa, benne teljes FFT-ábra, idő–frekvencia spektrogram, a három legerősebb csúcs nagyítása és CSV-adatok.
+- `4_feladat/output/`: felvételenként egy mappa, benne teljes FFT-ábra, idő–frekvencia spektrogram, a három legerősebb csúcs és szükség esetén az alaphang nagyítása, valamint CSV-adatok.
 - `4_feladat/output/README.md`: részletes módszertan és fájlleírás.
 - `4_feladat/output/jegyzokonyv_szoveg.md`: jegyzőkönyvbe illeszthető szöveg.
 
