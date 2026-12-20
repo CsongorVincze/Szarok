@@ -50,6 +50,7 @@
       3067.3828125
     ],
     "peak_min_distance_hz": 40,
+    "peak_selection_method": "local maxima separated by at least 40 Hz",
     "fundamentals_hz": [
       {
         "frequency_hz": 436.5234375,
@@ -83,6 +84,7 @@
       2039.0625
     ],
     "peak_min_distance_hz": 40,
+    "peak_selection_method": "local maxima separated by at least 40 Hz",
     "fundamentals_hz": [
       {
         "frequency_hz": 670.8984375,
@@ -111,6 +113,7 @@
       2827.1484375
     ],
     "peak_min_distance_hz": 40,
+    "peak_selection_method": "local maxima separated by at least 40 Hz",
     "fundamentals_hz": [
       {
         "frequency_hz": 568.359375,
@@ -139,6 +142,7 @@
       2724.609375
     ],
     "peak_min_distance_hz": 40,
+    "peak_selection_method": "local maxima separated by at least 40 Hz",
     "fundamentals_hz": [
       {
         "frequency_hz": 541.9921875,
@@ -167,6 +171,7 @@
       2545.8984375
     ],
     "peak_min_distance_hz": 40,
+    "peak_selection_method": "local maxima separated by at least 40 Hz",
     "fundamentals_hz": [
       {
         "frequency_hz": 509.765625,
@@ -195,6 +200,7 @@
       2399.4140625
     ],
     "peak_min_distance_hz": 40,
+    "peak_selection_method": "local maxima separated by at least 40 Hz",
     "fundamentals_hz": [
       {
         "frequency_hz": 480.46875,
@@ -219,10 +225,11 @@
     "strongest_peak_hz": 1198.2421875,
     "top_three_peaks_hz": [
       1198.2421875,
-      1133.7890625,
-      1259.765625
+      3600.5859375,
+      5862.3046875
     ],
     "peak_min_distance_hz": 40,
+    "peak_selection_method": "maxima of visually reviewed bands 900–1500, 3000–4000, 5400–6400 Hz",
     "fundamentals_hz": [
       {
         "frequency_hz": 1198.2421875,
@@ -251,6 +258,7 @@
       2434.5703125
     ],
     "peak_min_distance_hz": 40,
+    "peak_selection_method": "local maxima separated by at least 40 Hz",
     "fundamentals_hz": [
       {
         "frequency_hz": 846.6796875,
@@ -279,6 +287,7 @@
       2235.3515625
     ],
     "peak_min_distance_hz": 40,
+    "peak_selection_method": "local maxima separated by at least 40 Hz",
     "fundamentals_hz": [
       {
         "frequency_hz": 442.3828125,
@@ -307,6 +316,7 @@
       3981.4453125
     ],
     "peak_min_distance_hz": 40,
+    "peak_selection_method": "local maxima separated by at least 40 Hz",
     "fundamentals_hz": [
       {
         "frequency_hz": 439.453125,
@@ -335,6 +345,7 @@
       3114.2578125
     ],
     "peak_min_distance_hz": 40,
+    "peak_selection_method": "local maxima separated by at least 40 Hz",
     "fundamentals_hz": [
       {
         "frequency_hz": 442.3828125,

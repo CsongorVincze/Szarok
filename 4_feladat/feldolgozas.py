@@ -57,6 +57,11 @@ for path in sorted((ROOT/'adatok').glob('*.m4a')):
  db=10*np.log10(np.maximum(power/power.max(),1e-14))
  # Rank distinct local maxima, with at least 40 Hz between selected peaks.
  peaks=strongest_peaks(power,freq)
+ if name=='Sip_6':
+  # Visually reviewed broad bands: do not count shoulders of the same
+  # broadened fundamental as separate whistle components.
+  peaks=[band_peak(freq,power,band) for band in [(900,1500),(3000,4000),(5400,6400)]]
+  peaks.sort(key=lambda k:power[k],reverse=True)
  peak=peaks[0];fp=freq[peak]
  if name=='Kulteren':
   # The first five bursts share the low mode; the last burst is a different pitch.
@@ -83,7 +88,8 @@ for path in sorted((ROOT/'adatok').glob('*.m4a')):
  def peak_label(rank,k):
   value=f'{freq[k]:.1f}'.replace('.',',')
   roles=[label for fk,label in fundamentals if fk==k]
-  return f'{rank}. legerősebb: {value} Hz'+(' ('+'; '.join(roles)+')' if roles else '')
+  description='sávmaximum' if name=='Sip_6' else 'legerősebb'
+  return f'{rank}. {description}: {value} Hz'+(' ('+'; '.join(roles)+')' if roles else '')
  if name=='Kulteren':
   title='Kültéri mérés'
  elif name=='Sip_alap':
@@ -149,7 +155,7 @@ for path in sorted((ROOT/'adatok').glob('*.m4a')):
  fig.colorbar(mesh,ax=ax,label='Relatív teljesítményszint (dB)')
  fig.savefig(folder/'02_spektrogram.png',dpi=180);plt.close(fig)
  np.savetxt(folder/'fft_adatpontok.csv',np.column_stack([freq,power,db]),delimiter=';',header='frekvencia_Hz;teljesitmenysuruseg_FS2_per_Hz;relativ_teljesitmenyszint_dB',comments='',fmt='%.10g')
- metadata[name]={'source':str(path.relative_to(ROOT)),'duration_s':duration,'sample_rate_hz':fs,'analysed_intervals_s':intervals,'fft_size':N,'fft_frames':len(frames),'strongest_peak_hz':fp,'top_three_peaks_hz':[float(freq[k]) for k in peaks],'peak_min_distance_hz':40,'fundamentals_hz':[{'frequency_hz':float(freq[k]),'label':label,'in_top_three':k in peaks} for k,label in fundamentals],'fundamental_review':'visually reviewed spectrogram and harmonic pattern; frequency from reviewed FFT band'}
+ metadata[name]={'source':str(path.relative_to(ROOT)),'duration_s':duration,'sample_rate_hz':fs,'analysed_intervals_s':intervals,'fft_size':N,'fft_frames':len(frames),'strongest_peak_hz':fp,'top_three_peaks_hz':[float(freq[k]) for k in peaks],'peak_min_distance_hz':40,'peak_selection_method':('maxima of visually reviewed bands 900–1500, 3000–4000, 5400–6400 Hz' if name=='Sip_6' else 'local maxima separated by at least 40 Hz'),'fundamentals_hz':[{'frequency_hz':float(freq[k]),'label':label,'in_top_three':k in peaks} for k,label in fundamentals],'fundamental_review':'visually reviewed spectrogram and harmonic pattern; frequency from reviewed FFT band'}
  summary.append([name,duration,fs,fs/N,len(frames),*[freq[k] for k in peaks]])
  print(name,f'{fp:.2f} Hz',f'{len(frames)} FFT windows')
 OUT.mkdir(exist_ok=True)
