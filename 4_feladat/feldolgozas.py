@@ -35,7 +35,15 @@ for path in sorted((ROOT/'adatok').glob('*.m4a')):
  db=10*np.log10(np.maximum(power/power.max(),1e-14))
  # Exclude only the DC bin: strongest positive-frequency FFT bin, no assumed fundamental.
  peak=1+int(np.argmax(power[1:]));fp=freq[peak]
- title='Kültéri mérés' if name=='Kulteren' else name.replace('_',' ').replace('Sip','Síp').replace('alap','alaphang').replace('eros','erős')
+ if name=='Kulteren':
+  title='Kültéri mérés'
+ elif name=='Sip_alap':
+  title='Síp – eredeti hossz'
+ elif name in ('Sip_eros','Sip_eros2'):
+  title='Síp – változó fújáserősség'+(' (2. felvétel)' if name=='Sip_eros2' else '')
+ else:
+  length=name.split('_')[1]
+  title=f'Síp – hossz: {length}'+(' – változó fújáserősség' if '_eros' in name else '')
  for zoom,filename in [(False,'01_fft.png'),(True,'03_fft_nagyitott.png')]:
   fig,ax=plt.subplots(figsize=(11,5),layout='constrained')
   if zoom:

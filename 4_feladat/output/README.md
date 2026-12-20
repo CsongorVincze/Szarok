@@ -19,3 +19,5 @@ Minden FFT-ablak átlagát levonjuk, majd `numpy.hanning` ablakkal súlyozzuk. A
 Bemenetek: `4_feladat/adatok/`. Korábbi eredmények és programok: `4_feladat/archiv/`.
 
 Mindhárom ábrán feltüntetjük az átlagolt FFT legerősebb frekvenciáját Hz-ben. A frekvenciaspektrumokon narancssárga pont, a spektrogramon narancssárga szaggatott vízszintes vonal jelöli. A spektrogram vonala a teljes elemzett hang átlagolt FFT-jének maximumát mutatja, nem az időben változó legerősebb frekvenciát.
+
+A sípfelvételek nevében szereplő számot a síp hosszának jelöléseként tüntetjük fel az ábrák címében (például „Síp – hossz: 12”). A hossz mértékegysége nincs megadva a fájlnevekben, ezért az ábrán sem rendelünk hozzá mértékegységet. Az `eros` jelölés a fújás erősségének változtatásával készült felvételt jelöli, ezért a címben „változó fújáserősség” szerepel. A `Sip_eros2` végén a 2 a második felvételt jelöli; az eredeti fájl- és mappanevek megmaradtak.
