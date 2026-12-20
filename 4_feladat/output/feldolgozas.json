@@ -43,7 +43,13 @@
     ],
     "fft_size": 16384,
     "fft_frames": 89,
-    "strongest_peak_hz": 1119.140625
+    "strongest_peak_hz": 1119.140625,
+    "top_three_peaks_hz": [
+      1119.140625,
+      2191.40625,
+      3067.3828125
+    ],
+    "peak_min_distance_hz": 40
   },
   "Sip_12": {
     "source": "adatok/Sip_12.m4a",
@@ -57,7 +63,13 @@
     ],
     "fft_size": 16384,
     "fft_frames": 30,
-    "strongest_peak_hz": 670.8984375
+    "strongest_peak_hz": 670.8984375,
+    "top_three_peaks_hz": [
+      670.8984375,
+      1962.890625,
+      2039.0625
+    ],
+    "peak_min_distance_hz": 40
   },
   "Sip_14_eros": {
     "source": "adatok/Sip_14_eros.m4a",
@@ -71,7 +83,13 @@
     ],
     "fft_size": 16384,
     "fft_frames": 37,
-    "strongest_peak_hz": 1690.4296875
+    "strongest_peak_hz": 1690.4296875,
+    "top_three_peaks_hz": [
+      1690.4296875,
+      1731.4453125,
+      2827.1484375
+    ],
+    "peak_min_distance_hz": 40
   },
   "Sip_15": {
     "source": "adatok/Sip_15.m4a",
@@ -85,7 +103,13 @@
     ],
     "fft_size": 16384,
     "fft_frames": 35,
-    "strongest_peak_hz": 541.9921875
+    "strongest_peak_hz": 541.9921875,
+    "top_three_peaks_hz": [
+      541.9921875,
+      1617.1875,
+      2724.609375
+    ],
+    "peak_min_distance_hz": 40
   },
   "Sip_16": {
     "source": "adatok/Sip_16.m4a",
@@ -99,7 +123,13 @@
     ],
     "fft_size": 16384,
     "fft_frames": 34,
-    "strongest_peak_hz": 509.765625
+    "strongest_peak_hz": 509.765625,
+    "top_three_peaks_hz": [
+      509.765625,
+      1529.296875,
+      2545.8984375
+    ],
+    "peak_min_distance_hz": 40
   },
   "Sip_17": {
     "source": "adatok/Sip_17.m4a",
@@ -113,7 +143,13 @@
     ],
     "fft_size": 16384,
     "fft_frames": 37,
-    "strongest_peak_hz": 480.46875
+    "strongest_peak_hz": 480.46875,
+    "top_three_peaks_hz": [
+      480.46875,
+      1456.0546875,
+      2399.4140625
+    ],
+    "peak_min_distance_hz": 40
   },
   "Sip_6": {
     "source": "adatok/Sip_6.m4a",
@@ -127,7 +163,13 @@
     ],
     "fft_size": 16384,
     "fft_frames": 35,
-    "strongest_peak_hz": 1198.2421875
+    "strongest_peak_hz": 1198.2421875,
+    "top_three_peaks_hz": [
+      1198.2421875,
+      1133.7890625,
+      1259.765625
+    ],
+    "peak_min_distance_hz": 40
   },
   "Sip_9": {
     "source": "adatok/Sip_9.m4a",
@@ -141,7 +183,13 @@
     ],
     "fft_size": 16384,
     "fft_frames": 37,
-    "strongest_peak_hz": 846.6796875
+    "strongest_peak_hz": 846.6796875,
+    "top_three_peaks_hz": [
+      846.6796875,
+      2563.4765625,
+      2434.5703125
+    ],
+    "peak_min_distance_hz": 40
   },
   "Sip_alap": {
     "source": "adatok/Sip_alap.m4a",
@@ -155,7 +203,13 @@
     ],
     "fft_size": 16384,
     "fft_frames": 41,
-    "strongest_peak_hz": 442.3828125
+    "strongest_peak_hz": 442.3828125,
+    "top_three_peaks_hz": [
+      442.3828125,
+      1338.8671875,
+      2235.3515625
+    ],
+    "peak_min_distance_hz": 40
   },
   "Sip_eros": {
     "source": "adatok/Sip_eros.m4a",
@@ -169,7 +223,13 @@
     ],
     "fft_size": 16384,
     "fft_frames": 52,
-    "strongest_peak_hz": 1330.078125
+    "strongest_peak_hz": 1330.078125,
+    "top_three_peaks_hz": [
+      1330.078125,
+      439.453125,
+      3981.4453125
+    ],
+    "peak_min_distance_hz": 40
   },
   "Sip_eros2": {
     "source": "adatok/Sip_eros2.m4a",
@@ -183,6 +243,12 @@
     ],
     "fft_size": 16384,
     "fft_frames": 44,
-    "strongest_peak_hz": 1341.796875
+    "strongest_peak_hz": 1341.796875,
+    "top_three_peaks_hz": [
+      1341.796875,
+      2223.6328125,
+      3114.2578125
+    ],
+    "peak_min_distance_hz": 40
   }
 }

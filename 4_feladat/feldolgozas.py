@@ -23,6 +23,16 @@ def axes_style(ax):
  ax.spines[['top','right']].set_visible(False)
  ax.xaxis.set_major_formatter(FuncFormatter(lambda x,pos:f'{x:g}'.replace('.',',')))
 
+COLORS=['#e2642a','#9467bd','#168578']
+
+def strongest_peaks(power,freq):
+ candidates=np.flatnonzero((power[1:-1]>power[:-2])&(power[1:-1]>=power[2:]))+1
+ selected=[]
+ for k in candidates[np.argsort(power[candidates])[::-1]]:
+  if all(abs(freq[k]-freq[j])>=40 for j in selected):selected.append(int(k))
+  if len(selected)==3:break
+ return selected
+
 summary=[];metadata={}
 for path in sorted((ROOT/'adatok').glob('*.m4a')):
  name=path.stem;folder=OUT/name;folder.mkdir(parents=True,exist_ok=True)
@@ -33,8 +43,9 @@ for path in sorted((ROOT/'adatok').glob('*.m4a')):
  power=fft_power(frames,fs,N).mean(axis=0)
  freq=np.fft.rfftfreq(N,1/fs)
  db=10*np.log10(np.maximum(power/power.max(),1e-14))
- # Exclude only the DC bin: strongest positive-frequency FFT bin, no assumed fundamental.
- peak=1+int(np.argmax(power[1:]));fp=freq[peak]
+ # Rank distinct local maxima, with at least 40 Hz between selected peaks.
+ peaks=strongest_peaks(power,freq)
+ peak=peaks[0];fp=freq[peak]
  if name=='Kulteren':
   title='Kültéri mérés'
  elif name=='Sip_alap':
@@ -44,17 +55,25 @@ for path in sorted((ROOT/'adatok').glob('*.m4a')):
  else:
   length=name.split('_')[1]
   title=f'Síp – hossz: {length} cm'+(' – változó fújáserősség' if '_eros' in name else '')
- for zoom,filename in [(False,'01_fft.png'),(True,'03_fft_nagyitott.png')]:
-  fig,ax=plt.subplots(figsize=(11,5),layout='constrained')
-  if zoom:
-   width=max(100.,fp*.15);limits=(max(0.,fp-width),min(fs/2,fp+width))
-  else:limits=(0,fs/2)
+ fig,ax=plt.subplots(figsize=(11,5),layout='constrained')
+ ax.plot(freq,db,color='#1f77b4',lw=1.2)
+ for rank,(k,color) in enumerate(zip(peaks,COLORS),1):
+  value=f'{freq[k]:.1f}'.replace('.',',')
+  ax.plot(freq[k],db[k],'o',color=color,ms=5,label=f'{rank}. legerősebb: {value} Hz')
+ ax.set(title=title+' – FFT',xlabel='Frekvencia, f (Hz)',ylabel='Relatív teljesítményszint (dB)',xlim=(0,fs/2),ylim=(-80,3))
+ axes_style(ax);ax.legend(loc='upper center',bbox_to_anchor=(0.5,-0.17),ncol=3,fontsize=10)
+ fig.savefig(folder/'01_fft.png',dpi=180);plt.close(fig)
+ fig,axs=plt.subplots(1,3,figsize=(15,5),layout='constrained')
+ fig.suptitle(title+' – a három legerősebb csúcs',fontweight='bold')
+ for rank,(ax,k,color) in enumerate(zip(axs,peaks,COLORS),1):
+  width=max(100.,freq[k]*.15);limits=(max(0.,freq[k]-width),min(fs/2,freq[k]+width))
   mask=(freq>=limits[0])&(freq<=limits[1])
   ax.plot(freq[mask],db[mask],color='#1f77b4',lw=1.2)
-  ax.plot(fp,db[peak],'o',color='#e2642a',ms=5,label=f'Legerősebb frekvencia: {fp:.1f} Hz'.replace('.',','))
-  ax.set(title=title+(' – legerősebb csúcs' if zoom else ' – FFT'),xlabel='Frekvencia, f (Hz)',ylabel='Relatív teljesítményszint (dB)',xlim=limits,ylim=(-80,3))
-  axes_style(ax);ax.legend(loc='lower right',fontsize=10)
-  fig.savefig(folder/filename,dpi=180);plt.close(fig)
+  ax.plot(freq[k],db[k],'o',color=color,ms=6)
+  value=f'{freq[k]:.1f}'.replace('.',',')
+  ax.set(title=f'{rank}. legerősebb: {value} Hz',xlabel='Frekvencia, f (Hz)',ylabel='Relatív teljesítményszint (dB)',xlim=limits,ylim=(-80,3))
+  axes_style(ax)
+ fig.savefig(folder/'03_fft_nagyitott.png',dpi=180);plt.close(fig)
  # Spectrogram retains original time coordinates. A window is included only when
  # entirely within a selected interval, so speech and cut edges cannot enter FFTs.
  ns=2048;hop=512;specframes=frames_for(x,ns,hop)
@@ -67,15 +86,17 @@ for path in sorted((ROOT/'adatok').glob('*.m4a')):
  fig,ax=plt.subplots(figsize=(11,5),layout='constrained')
  mesh=ax.pcolormesh(times,sf,np.ma.masked_invalid(spdb.T),shading='auto',cmap='magma',vmin=-80,vmax=0,rasterized=True)
  ax.set(title=title+' – spektrogram',xlabel='Idő, t (s)',ylabel='Frekvencia, f (Hz)',xlim=(0,duration),ylim=(0,10000))
- ax.axhline(fp,color='#e2642a',lw=1.2,ls='--',label=f'Legerősebb frekvencia (átlagolt FFT): {fp:.1f} Hz'.replace('.',','))
- ax.legend(loc='upper center',bbox_to_anchor=(0.5,-0.17),fontsize=10,framealpha=.95)
+ for rank,(k,color) in enumerate(zip(peaks,COLORS),1):
+  value=f'{freq[k]:.1f}'.replace('.',',')
+  ax.axhline(freq[k],color=color,lw=1.2,ls='--',label=f'{rank}. legerősebb: {value} Hz')
+ ax.legend(loc='upper center',bbox_to_anchor=(0.5,-0.17),ncol=3,fontsize=9,framealpha=.95)
  fig.colorbar(mesh,ax=ax,label='Relatív teljesítményszint (dB)')
  fig.savefig(folder/'02_spektrogram.png',dpi=180);plt.close(fig)
  np.savetxt(folder/'fft_adatpontok.csv',np.column_stack([freq,power,db]),delimiter=';',header='frekvencia_Hz;teljesitmenysuruseg_FS2_per_Hz;relativ_teljesitmenyszint_dB',comments='',fmt='%.10g')
- metadata[name]={'source':str(path.relative_to(ROOT)),'duration_s':duration,'sample_rate_hz':fs,'analysed_intervals_s':intervals,'fft_size':N,'fft_frames':len(frames),'strongest_peak_hz':fp}
- summary.append([name,duration,fs,fs/N,len(frames),fp])
+ metadata[name]={'source':str(path.relative_to(ROOT)),'duration_s':duration,'sample_rate_hz':fs,'analysed_intervals_s':intervals,'fft_size':N,'fft_frames':len(frames),'strongest_peak_hz':fp,'top_three_peaks_hz':[float(freq[k]) for k in peaks],'peak_min_distance_hz':40}
+ summary.append([name,duration,fs,fs/N,len(frames),*[freq[k] for k in peaks]])
  print(name,f'{fp:.2f} Hz',f'{len(frames)} FFT windows')
 OUT.mkdir(exist_ok=True)
 (OUT/'feldolgozas.json').write_text(json.dumps(metadata,ensure_ascii=False,indent=2))
 with (OUT/'osszefoglalo.csv').open('w') as stream:
- writer=csv.writer(stream,delimiter=';');writer.writerow(['felvetel','teljes_ido_s','mintavetel_Hz','FFT_frekvencialepes_Hz','ablakok_szama','legerosebb_csucs_Hz']);writer.writerows(summary)
+ writer=csv.writer(stream,delimiter=';',lineterminator='\n');writer.writerow(['felvetel','teljes_ido_s','mintavetel_Hz','FFT_frekvencialepes_Hz','ablakok_szama','legerosebb_csucs_Hz','masodik_csucs_Hz','harmadik_csucs_Hz']);writer.writerows(summary)

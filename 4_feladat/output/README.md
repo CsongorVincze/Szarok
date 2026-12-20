@@ -4,20 +4,20 @@ Minden eredeti felvételhez egy almappa tartozik, az alábbi fájlokkal:
 
 - `01_fft.png`: egyoldalas, Hanning-ablakos, átlagolt FFT-teljesítményspektrum a teljes pozitív frekvenciatartományban.
 - `02_spektrogram.png`: kétdimenziós idő–frekvencia ábra, 0–10 kHz között; a szín a relatív teljesítménysűrűséget jelöli.
-- `03_fft_nagyitott.png`: a teljes spektrum legerősebb, nullától különböző frekvenciájú FFT-pontjának környezete. A fél szélesség legalább 100 Hz, illetve a csúcsfrekvencia 15%-a.
+- `03_fft_nagyitott.png`: a három legerősebb különálló spektrális csúcs környezete, három külön panelen. A fél szélesség legalább 100 Hz, illetve a csúcsfrekvencia 15%-a.
 - `fft_adatpontok.csv`: az FFT összes frekvenciapontja, teljesítménysűrűsége és relatív dB-értéke; pontosvesszővel tagolt, tizedespontos CSV.
 
 A beltéri felvételeket elejüktől végükig, időbeli vágás, beszédszűrés és hangerőkapuzás nélkül dolgozzuk fel. A rögzített szünetek, hangindítások és lecsengések is megmaradnak. Az FFT-átlagolás teljes, 16 384 mintás ablakokat használ 50% átfedéssel; a végén fennmaradó, teljes ablakot már nem kitöltő minták nem kapnak külön FFT-t. A spektrogram ugyanezt az elvet követi 2048 mintás ablakokkal és 512 mintás lépéssel.
 
 Kizárólag a `Kulteren` felvételnél választottunk ki kilenc síphangszakaszt a beszéd kizárására, a spektrogram vizuális ellenőrzésével. Ezek eredeti kezdő- és végidői a `feldolgozas.json` fájlban szerepelnek. Az FFT minden kiválasztott szakasz teljes ablakait együtt átlagolja; nincs vágási éleken átnyúló FFT-ablak. A spektrogram az eredeti időtengelyen mutatja a kiválasztott részeket, a kihagyott időszakaszok üresek. A kültéri ábra több különböző síphang összesített spektruma.
 
-A legerősebb csúcsot nem azonosítjuk automatikusan alaphangként. Erős fújáskor felharmonikus, kültéren alacsony frekvenciás szélzaj is dominálhat. Az eredeti síphosszhoz tartozó alaphang kb. 440 Hz, de a most kért nagyítás mindig a ténylegesen legerősebb spektrális csúcsot követi.
+A legerősebb csúcsot nem azonosítjuk automatikusan alaphangként. Erős fújáskor felharmonikus, kültéren alacsony frekvenciás szélzaj is dominálhat. Az eredeti síphosszhoz tartozó alaphang kb. 440 Hz, de a nagyítások a három legerősebb különálló spektrális csúcsot követik.
 
 Minden FFT-ablak átlagát levonjuk, majd `numpy.hanning` ablakkal súlyozzuk. A négyzetes FFT-amplitúdót a mintavételi frekvencia és az ablak négyzetösszege normálja, az egyoldalas belső pontokat kétszerezzük. A teljesítménysűrűségeket lineárisan átlagoljuk. A dB-skála 10·log10(P/Pmax); a nagyítás ugyanazt a referenciát használja, mint a teljes FFT. Nincs nullákkal feltöltés. A 48 kHz-es felvételek FFT-frekvencialépése 2,9296875 Hz, ami nem standard mérési bizonytalanság. Az amplitúdó nem kalibrált hangnyomás, a skála nem dB SPL; FS a digitális teljes kivezérlést jelöli.
 
 Újragenerálás a projekt gyökeréből: `python3 4_feladat/feldolgozas.py`.
 Bemenetek: `4_feladat/adatok/`. Korábbi eredmények és programok: `4_feladat/archiv/`.
 
-Mindhárom ábrán feltüntetjük az átlagolt FFT legerősebb frekvenciáját Hz-ben. A frekvenciaspektrumokon narancssárga pont, a spektrogramon narancssárga szaggatott vízszintes vonal jelöli. A spektrogram vonala a teljes elemzett hang átlagolt FFT-jének maximumát mutatja, nem az időben változó legerősebb frekvenciát.
+Mindhárom ábrán feltüntetjük az átlagolt FFT három legerősebb különálló csúcsának frekvenciáját Hz-ben, erősségük szerinti sorrendben. A jelölések színe narancssárga, lila és zöld. A teljes spektrumon pontok, a spektrogramon szaggatott vízszintes vonalak mutatják őket; a nagyított ábra három panelje külön-külön mutatja a csúcsok környezetét. A spektrogram vonalai az átlagolt FFT csúcsait jelölik, nem időbeli frekvenciakövetést. A lokális maximumok kiválasztásakor legalább 40 Hz távolságot követelünk meg, hogy egy csúcs közeli FFT-pontjait ne számoljuk többször. Ez egyszerű csúcsválasztási szabály, nem automatikus felharmonikus-azonosítás. A három frekvencia az összefoglaló CSV-ben és a feldolgozási JSON-ban is szerepel.
 
 A sípfelvételek nevében szereplő számot a síp hosszának jelöléseként tüntetjük fel az ábrák címében (például „Síp – hossz: 12 cm”). A fájlnevekben szereplő hosszértékek centiméterben értendők. Az `eros` jelölés a fújás erősségének változtatásával készült felvételt jelöli, ezért a címben „változó fújáserősség” szerepel. A `Sip_eros2` végén a 2 a második felvételt jelöli; az eredeti fájl- és mappanevek megmaradtak.
